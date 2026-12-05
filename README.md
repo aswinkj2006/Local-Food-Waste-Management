@@ -1,105 +1,73 @@
-# **Local Food Waste Management (LFWM)**
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="Local Food Waste Management — Surplus Food &amp; Claim Analytics" width="100%" />
+</p>
 
-A data-driven project to **reduce food wastage** by connecting food providers with receivers using **SQL analytics, EDA, and AI-powered predictions**.
+<p align="center">
+  <strong>Streamlit + SQLite platform connecting surplus food providers with receivers, backed by SQL analytics, EDA, and claim-success prediction.</strong>
+</p>
 
-https://local-food-waste-management.streamlit.app/
-
----
-
-## **📌 Project Overview**
-
-Food wastage is a critical global issue, with tons of edible food discarded daily while millions go hungry.
-The **Local Food Waste Management System** aims to bridge this gap by creating a platform where **restaurants, events, and individuals can donate surplus food**, and **NGOs or individuals in need can claim it**.
-
-This project combines:
-✔ A **Streamlit Web App** for user interaction
-✔ **SQLite Database** for managing food listings and claims
-✔ **SQL Queries & Analytics** for insights
-✔ **Exploratory Data Analysis (EDA)** for patterns and trends
-✔ **Machine Learning Model** for predicting claim success
+<p align="center">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT" /></a>
+  <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white" alt="Python 3.10+" />
+  <img src="https://img.shields.io/badge/SQLite-food.db-003B57?logo=sqlite&logoColor=white" alt="SQLite" />
+  <a href="https://local-food-waste-management.streamlit.app/"><img src="https://img.shields.io/badge/Live-Streamlit%20Cloud-FF4B4B" alt="Live Demo" /></a>
+  <img src="https://img.shields.io/github/last-commit/aswinkj2006/Local-Food-Waste-Management" alt="Last Commit" />
+</p>
 
 ---
 
-## **🛠 Tech Stack**
+## Overview
 
-* **Python 3**
-* **Streamlit** (UI)
-* **SQLite** (Database)
-* **Pandas, Matplotlib, Seaborn** (Data Analysis & Visualization)
-* **Scikit-learn** (Machine Learning)
-* **SQL** (Data Queries & Reporting)
+**Local Food Waste Management (LFWM)** bridges surplus food providers and NGOs/receivers through a **SQLite** database (`food.db`), **SQL** analytics (`queries.sql`), interactive **Streamlit + Altair** dashboards (`app.py`), and a `scikit-learn` Logistic Regression pipeline that predicts claim completion likelihood.
 
----
+> **Live Demo:** [local-food-waste-management.streamlit.app](https://local-food-waste-management.streamlit.app/)
 
-## **📂 Project Structure**
+## Features
 
-```
-├── app.py                # Streamlit web application
-├── Local_Food_Waste_Management.ipynb  # EDA, SQL queries, ML model notebook
-├── food.db               # SQLite database (upload separately)
-├── requirements.txt      # Required Python libraries
-└── README.md             # Project documentation
-```
+- **Food Listings & Claims (`app.py`, `food.db`)**: Browse, filter, and manage surplus food listings by city, food type, provider type, and meal type.
+- **SQL Analytics (`queries.sql`)**: Tracks providers/receivers by location, soon-to-expire items, top donated foods, and claim distribution.
+- **EDA & Visualizations (`Local_Food_Waste_Management.ipynb`)**: Univariate, bivariate, and multivariate analysis with Altair/Plotly charts.
+- **Claim Success Predictor**: `OneHotEncoder` + `LogisticRegression` pipeline estimating claim completion probability.
 
----
+## Tech Stack
 
-## **✨ Features**
+| Layer | Technology |
+|---|---|
+| Web UI & Charts | Streamlit, Altair, Plotly |
+| Database & SQL | SQLite (`food.db`), `sqlite3`, SQLAlchemy |
+| Data & ML | `pandas`, `numpy`, `scikit-learn` |
 
-✔ **Food Listings & Claims** – Providers can add surplus food; receivers can claim it.
-✔ **Advanced Filtering** – Search by city, food type, provider type, and meal type.
-✔ **SQL Analytics** – Insights like:
-
-* Providers & receivers by location
-* Food expiring soon
-* Most donated food items
-* Claim success distribution
-  ✔ **EDA & Visualizations** – Univariate, Bivariate, and Multivariate analysis.
-  ✔ **AI Prediction Model** – Predicts claim completion likelihood using Logistic Regression.
-  ✔ **Interactive Dashboard** – Real-time charts and reports using Streamlit.
-
----
-
-## **📊 Key Insights**
-
-* **Top contributing cities** and providers
-* **Most popular food types and meal categories**
-* **Trends in claim success and pending claims**
-* **Identification of unclaimed or soon-to-expire items**
-
----
-
-## **🤖 AI Model**
-
-* **Algorithm:** Logistic Regression
-* **Goal:** Predict probability of successful claim completion
-* **Features:** Quantity, Provider Type, Location, Food Type, Meal Type
-
-
----
-
-
-## **🚀 How to Run**
-
-### **Option 1: Run Streamlit App**
+## Getting Started
 
 ```bash
+git clone https://github.com/aswinkj2006/Local-Food-Waste-Management.git
+cd Local-Food-Waste-Management
 pip install -r requirements.txt
+
+# Optional: rebuild food.db from CSVs
+python3 setup_db.py
+
+# Launch Streamlit app
 streamlit run app.py
 ```
 
-### **Option 2: Run EDA & Model in Jupyter/Colab**
+## Project Structure
 
-* Open `Local_Food_Waste_Management.ipynb`
-* Upload `food.db` when prompted
-* Execute all cells for analysis, visualizations, and model training
+```text
+├── assets/readme/                       # README hero SVG
+├── app.py                               # Streamlit UI, SQL queries & ML pipeline
+├── setup_db.py                          # Initializes food.db from CSV files
+├── queries.sql                          # Analytical SQL queries
+├── food.db                              # Pre-populated SQLite database
+├── Local_Food_Waste_Management.ipynb    # EDA & modeling notebook
+├── providers_data.csv, receivers_data.csv, food_listings_data.csv, claims_data.csv
+└── requirements.txt                     # Python dependencies
+```
 
----
+## License
 
-## **🔮 Future Enhancements**
+This project is licensed under the [MIT License](LICENSE).
 
-✔ **Geolocation-based matching**
-✔ **Push notifications for new listings**
-✔ **Mobile app integration**
-✔ **Real-time food tracking**
+## Author
 
----
+**Aswin K J** — [@aswinkj2006](https://github.com/aswinkj2006)
